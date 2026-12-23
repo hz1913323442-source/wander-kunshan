@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "漫游昆杜 · DKU Life",
+  "short_name": "漫游昆杜",
+  "lang": "zh-Hans",
+  "description": "骑滑板车逛昆山杜克大学，或变成校园猫去湖边散步。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen","standalone"],
+  "background_color": "#152f46",
+  "theme_color": "#152f46",
+  "icons": [
+    {"src":"./pavilion-192.png","sizes":"192x192","type":"image/png"},
+    {"src":"./pavilion-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
+  ]
+}
