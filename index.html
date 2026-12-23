@@ -967,6 +967,122 @@ body.touch #actions .hasTip:after,#hud:has(#encounter:not([hidden]),#status:not(
  .menuGrid button kbd{display:none}
 }
 
+#blink.escort{background:#fdf9ef;animation:escort .38s ease both}
+@keyframes escort{0%,100%{opacity:0}30%,40%{opacity:1}}
+#catCall{position:absolute;z-index:3;left:50%;transform:translateX(-50%);top:9%;max-width:92%;padding:9px 17px;border-radius:22px;background:#12333ef0;color:#ffe4a4;font-weight:680;box-shadow:var(--soft);border:1px solid #e7ca8e6e;letter-spacing:.02em;white-space:nowrap;pointer-events:none}
+#hud:has(#catCall:not([hidden])) :is(#notice,#status,#mission,#mark,#encounter,#firstHint,#starter),#hud.caught :is(#jumpBtn,#doBtn,#stick),#hud.berth :is(#mission,#mark,#encounter,#dock,#firstHint,#starter){display:none}
+#hud.berth #jumpBtn{visibility:hidden;pointer-events:none}
+body.touch #hud.atBed #doBtn{min-width:86px;min-height:44px}
+@media(min-width:591px),(max-height:460px){
+ #hud.atBed:not(.thin) #status{top:4px;bottom:auto;left:var(--headerMid,50%);max-width:min(540px,var(--headerRoom,46vw));font-size:12px;padding:8px 11px}
+ #hud.thin.atBed #status{top:51px;bottom:auto;max-width:52%}
+}
+@media(max-width:920px),(max-height:520px){#catCall{top:56px;font-size:13px;padding:6px 13px}}
+@media(max-width:430px){#catCall{left:auto;right:1px;transform:none;top:65px;font-size:12px}}
+
+/* Keep the cat field trips as large as the book's normal touch targets. */
+.catTrips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.catTrips button{justify-content:flex-start;gap:11px;min-width:0;min-height:57px;text-align:left;border-radius:16px;background:#f5e6cc;color:#47372c;padding:11px 14px;white-space:normal}
+.catTrips button:hover{background:#f3ddba}
+.catTrips button:nth-child(2){background:#e3ebf3;color:#213c52}
+.catTrips button:nth-child(2):hover{background:#d3e3f2}
+.catTrips i{flex:none;border-radius:50%;background:#fff9;display:grid;place-items:center;width:42px;height:42px}
+.catTrips button>svg{margin-left:auto;flex:none}
+.catTrips strong,.catTrips small{display:block;line-height:1.32}
+.catTrips strong{font-size:15px}
+.catTrips small{font-weight:520;font-size:12px;margin-top:3px}
+@media(max-width:730px),(max-height:520px){
+ .catTrips{gap:8px;margin-top:8px}
+ .catTrips button{gap:8px;padding:9px 11px;border-radius:14px}
+ .catTrips i{width:33px;height:33px}
+ .catTrips strong{font-size:14px}
+ .catTrips small{font-size:11px}
+}
+@media(max-width:560px){
+ .catTrips button>svg,.catTrips i{display:none}
+ .catTrips button{padding:8px 5px;justify-content:center;text-align:center}
+ .catTrips strong{font-size:13px}
+}
+@media(max-width:330px){.catTrips{grid-template-columns:1fr}}
+@media(max-height:520px) and (min-width:431px){
+ #hud.caught #catCall{left:auto;right:1px;transform:none}
+}
+
+/* The short landscape window can end just after the cat cards. */
+.book .ptop>div.bookLinks{display:flex;gap:5px;margin-left:auto}
+.bookLinks button{font-size:12px;color:#195e54;background:#dfeee6;border-radius:14px;padding:5px 10px;min-height:35px;gap:0;font-weight:650}
+.bookLinks button:hover{background:#cde5da}
+.bookLinks svg{margin-left:4px;transform:rotate(90deg)}
+.book .bookLinks+button.close{margin-left:0}
+@media(max-width:675px){
+ .bookLinks span{display:none}
+ .bookLinks button{padding-inline:8px}
+}
+@media(max-width:552px){
+ .book .ptop:has(.bookLinks)>small,.bookLinks span{display:none}
+ .bookLinks button{padding-inline:6px}
+ .bookLinks svg{margin-left:1px}
+ .book .ptop:has(.bookLinks){gap:7px}
+}
+@media(max-width:389px){
+ .book .ptop:has(.bookLinks)>div>i{display:none}
+}
+@media(max-width:340px){
+ .bookLinks button svg{display:none}
+}
+.memoryTitle{font-size:18px;letter-spacing:.01em;margin:2px 0 12px}
+.visitMemories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:24px}
+.visitMemories button{min-width:0;text-align:left;justify-content:flex-start;gap:11px;color:#163e4f;padding:10px 13px;white-space:normal;line-height:1.36;background:#f8f7ef;border:1px solid #15394b21;border-radius:15px}
+.visitMemories button:hover{background:white;border-color:#164c7144}
+.visitMemories button>svg{margin-left:auto;flex-shrink:0}
+.visitMemories i{border-radius:13px;color:#18394b;display:grid;place-items:center;flex:none;width:42px;height:42px}
+.visitMemories small{display:block;color:#476571;font-size:12px;font-weight:520;margin-bottom:2px}
+.visitMemories strong{font-size:15px}
+@media(max-width:700px),(max-height:500px){
+ .visitMemories{gap:8px;margin-bottom:16px}
+ .memoryTitle{font-size:16px;margin:0 0 8px}
+ .visitMemories button{gap:7px;padding:8px;border-radius:13px}
+ .visitMemories i{height:32px;width:32px;border-radius:10px}
+ .visitMemories small{font-size:10.5px}
+ .visitMemories strong{font-size:13px}
+}
+@media(max-width:530px){
+ .visitMemories button>svg{display:none}
+ .visitMemories i{width:26px;height:29px;border-radius:8px}
+ .visitMemories i svg{width:18px}
+ .visitMemories strong{font-size:12px}
+}
+@media(max-width:360px){.visitMemories{grid-template-columns:1fr}}
+#hud.luring #radar{display:none}
+#hud.calling :is(#dock,#radar,#jumpBtn,#doBtn,#stick,#firstHint,#starter,#mission,#notice,#status,#mark,#carryBtn){display:none}
+#respond{position:absolute;z-index:5;pointer-events:auto;bottom:5%;left:50%;transform:translateX(-50%);flex-direction:column;gap:4px;min-width:212px;min-height:89px;padding:12px 24px 16px;border-radius:25px;background:#102f45f5;color:white;line-height:1.16;overflow:hidden;border:1px solid #ffffff55;box-shadow:var(--soft);touch-action:manipulation}
+#respond>small{font-size:12px;color:#d2e7f3;font-weight:600}
+#respond>strong{font-size:26px;font-weight:800}
+#respond>span{font-size:16px;color:#f9dc8e}
+#respond[data-state="call"]{background:#abf3d9;color:#0c3443}
+#respond[data-state="call"] :is(small,span){color:#184c53}
+#respond[data-state="hit"]{background:#154798f2}
+#respond i{position:absolute;bottom:0;left:0;background:#178275;width:100%;height:5px;transform-origin:left;transform:scaleX(var(--phase))}
+#respond:not([data-state="call"]) i{display:none}
+@media(max-height:520px){
+ #respond{bottom:2%;flex-direction:row;min-height:50px;gap:11px;padding:9px 17px 11px;border-radius:17px;max-width:96%}
+ #respond>strong{font-size:18px}
+ #respond>span{font-size:14px}
+ #respond>small{font-size:11px}
+}
+@media(max-height:520px) and (max-width:445px){#respond>small{display:none}}
+
+.memoryTitle{display:flex;justify-content:space-between;align-items:center;gap:6px}
+#playLink,#sendPlay>button{border-radius:15px;gap:6px;height:34px;min-width:84px;padding:0 12px;font-size:13px;font-weight:640}
+#playLink{background:#e4efea;color:#195b50}
+#playLink:is(:hover,[aria-expanded=true]),#sendPlay>button{background:#23584f;color:#fff}
+#sendPlay{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;margin:0 0 13px;align-items:center}
+#sendPlay[hidden],#sendPlay label[hidden]{display:none}
+#sendPlay :is(select,input){width:100%;font:inherit;font-size:14px;min-width:0;border:1px solid #cedbd4;background:#fff;color:#173345;border-radius:11px;height:38px;padding:0 9px}
+#sendPlay label{grid-column:1/-1;min-width:0;font-size:12px;color:#315b55}
+#sendPlay input{margin-top:4px;user-select:text;-webkit-user-select:text}
+@media(pointer:coarse){#sendPlay :is(select,input){font-size:16px}}
+
 </style>
 <meta name="description" content="在昆山杜克大学骑滑板车、逛湖心亭，或变成猫去看校园。独立创作的 3D 探索游戏。">
 <meta name="robots" content="noindex">
@@ -1052,11 +1168,13 @@ body.touch #actions .hasTip:after,#hud:has(#encounter:not([hidden]),#status:not(
   </button>
   <nav id="actions"></nav>
  </header>
- <button id="starter" data-action="book:discover" hidden>变猫 · 观月 · 小任务</button>
+ <button id="starter" data-action="book:discover" hidden>变猫 · 观月 · 新生周</button>
  <button id="mission" data-action="tasks" hidden></button>
  <button id="mark" data-action="map" hidden><i></i><span></span></button>
  <button id="encounter" hidden data-action="book:moments"></button>
  <button id="catch" data-action="act" hidden><i></i><span></span></button>
+ <button id="respond" data-action="act" hidden><small></small><strong></strong><span></span><i></i></button>
+ <div id="catCall" role="status" hidden></div>
  <div id="firstHint"></div>
  <button id="radar" data-action="map" title="校园地图 (M)" aria-label="校园地图">
   <div><canvas id="mini" width="348" height="348"></canvas><b>N</b></div><span><kbd>M</kbd><span id="miniTitle">地图</span></span>
@@ -1306,7 +1424,7 @@ Rapier 3D 0.17.3 © Dimforge authors — Apache License 2.0
    See the License for the specific language governing permissions and
    limitations under the License.
 </pre>
-<template id="offlineEntry"><div hidden class="offlineKit"><button type="button" id="keepCampus" data-files="12" data-build="30459a2fe18c08">保存离线版</button><small role="status"></small></div></template>
+<template id="offlineEntry"><div hidden class="offlineKit"><button type="button" id="keepCampus" data-files="12" data-build="b4feb741ad154e">保存离线版</button><small role="status"></small></div></template>
 <script>
 ;(()=>{
  const pick=id=>document.getElementById(id)
@@ -1384,7 +1502,7 @@ Rapier 3D 0.17.3 © Dimforge authors — Apache License 2.0
 })()
 </script>
 
-<script defer src="./campus-653fe879aabb.js" onerror="retryDKU(true)"></script>
+<script defer src="./campus-c7ef73a5938b.js" onerror="retryDKU(true)"></script>
 
 </body>
 </html>
