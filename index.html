@@ -1424,9 +1424,19 @@ Rapier 3D 0.17.3 © Dimforge authors — Apache License 2.0
    See the License for the specific language governing permissions and
    limitations under the License.
 </pre>
-<template id="offlineEntry"><div hidden class="offlineKit"><button type="button" id="keepCampus" data-files="12" data-build="c53c1a723e0b19">保存离线版</button><small role="status"></small></div></template>
+<template id="offlineEntry"><div hidden class="offlineKit"><button type="button" id="keepCampus" data-files="12" data-build="adbf44189c4c11">保存离线版</button><small role="status"></small></div></template>
 <script>
 ;(()=>{
+ // Only update an existing opt-in registration, never register on a link.
+ // Playback does not wait for an update or interrupt a game in progress.
+ if(/\/play(?:\.html)?$/.test(location.pathname)&&window===window.top&&navigator.onLine&&'serviceWorker' in navigator){
+  const base=new URL('./',location.href)
+  Promise.resolve().then(()=>navigator.serviceWorker.getRegistration(base)).then(r=>{
+   if(r&&r.scope===base.href&&r.active?.scriptURL===new URL('campus-sw.js',base).href&&!r.installing&&!r.waiting){
+    return r.update()
+   }
+  }).catch(()=>{})
+ }
  const pick=id=>document.getElementById(id)
  const splash=pick('splash'),inside=splash.querySelector('.arrival')
  inside.setAttribute('role','status')
