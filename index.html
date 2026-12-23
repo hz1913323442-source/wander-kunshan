@@ -69,6 +69,8 @@ header{display:flex;justify-content:space-between;align-items:flex-start;positio
 #dock button .ico{width:23px;height:23px}
 #dock button.active{background:var(--aqua);color:var(--navy)}
 #dock button[data-action="ride4"].active{background:var(--sun)}
+#dock button.pickup{color:var(--sun);box-shadow:inset 0 0 0 1.5px currentColor;background:#fedb7f0c}
+#dock button.pickup kbd{color:inherit}
 #dock button:not(.active):hover{background:#fdfaf323}
 #dock .divider{margin:8px 2px;width:1px;background:#ffffff36}
 #dock kbd{position:absolute;right:5px;top:3px;border:0;box-shadow:none;font-size:9px;background:none;opacity:.68;min-width:auto;margin:0;line-height:1.4;padding:0}
@@ -755,13 +757,223 @@ body.touch #dialog>#panel.invite{max-height:min(86dvh,100%)}
  body.touch #stick{height:78px;width:78px}
 }
 
+
+/* The moving pad is visual only. The canvas keeps its original pointer. */
+body.touch #stick{isolation:isolate}
+body.touch #stick.dragging{background:#0c304969;border-color:#e9fffc}
+body.touch #stick.floating{pointer-events:none}
+body.touch #stick>div{will-change:transform}
+body.touch #stick.dragging>div{background:#f7fbefdb}
+#runCue{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(100% + 5px);border-radius:22px;color:#fff;display:flex;align-items:center;gap:3px;font-size:11px;white-space:nowrap;font-weight:650;line-height:1.4;background:#102d42eb;padding:5px 8px;pointer-events:none;box-shadow:var(--soft)}
+#runCue:empty{display:none}
+body.touch #stick:is([data-run=hold],[data-run=ready],[data-run=auto]){border:2px solid var(--aqua);background:rgba(13,53,62,.6)}
+#stick:is([data-run=ready],[data-run=auto]) #runCue{background:var(--aqua);color:var(--ink)}
+body.touch #stick[data-run=ready]>div{background:var(--aqua)}
+#stick[data-run=auto]>div{visibility:hidden}
+#runStop{position:absolute;inset:9%;color:#f6fffc;touch-action:none;border-radius:100%;background:#123345da;gap:2px;flex-direction:column;font-size:12px;font-weight:640}
+#runStop svg{color:var(--aqua)}
+#runStop:active{background:#163546}
+.thumbSettings{display:flex;gap:10px;margin:14px 0 10px}
+.thumbSettings button{flex:1;min-height:44px;background:#e7efe9;border-radius:13px;font-size:13px;font-weight:620;justify-content:space-between;gap:7px;padding:8px 14px}
+.thumbSettings i{border-radius:20px;width:34px;background:#849599;display:flex;height:20px;padding:3px}
+.thumbSettings i:before{content:"";width:14px;height:14px;background:white;border-radius:50%}
+.thumbSettings [aria-checked=true] i{background:#16765f;justify-content:flex-end}
+@media (max-width:410px){
+ .thumbSettings{gap:5px}
+ .thumbSettings button{padding:7px 7px;font-size:12px;gap:4px}
+ .thumbSettings i{width:29px;height:18px}
+ .thumbSettings i:before{width:12px;height:12px}
+}
+@media (max-height:318px){#runCue{font-size:10px;padding:3px 5px}}
+
+/* Exploration journal. Keep the entry visible on short screens, including
+   after the first movement hint has faded and while a map route is active. */
+#actions #exploreBtn{background:#b8f3d9;color:#102f41;border-radius:32px;width:auto;padding:0 16px;font-weight:700;gap:7px;font-size:14px}
+#actions #exploreBtn:hover{background:#cbffe2}
+.book .tabs{flex:none}
+.book .tabs button{gap:6px}
+.book .tabs button small{color:inherit;opacity:.85;font-size:11px}
+.book .scroll{scroll-padding:8px}
+.book .catFace{display:block;object-fit:cover;flex:none;border-radius:50%;width:59px;height:59px;box-shadow:0 0 0 2px #fff,0 0 0 3px #c9d8ce}
+.book .row.highlight{background:linear-gradient(90deg,#e2f1e8,#e2f1e833);border-radius:14px;padding-inline:12px;border-color:transparent}
+.pickGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pickGrid button{min-width:0;text-align:left;line-height:1.35;white-space:normal;justify-content:flex-start;border-radius:18px}
+.pickGrid span{display:flex;flex-direction:column;min-width:0}
+.pickGrid strong{display:block;font-weight:710}
+.feature{isolation:isolate;position:relative;overflow:hidden;background:#f4e3c5;color:#392e23;padding:18px 0 18px 22px;min-height:150px}
+.feature>img{position:absolute;z-index:-1;right:0;top:0;height:100%;width:46%;object-fit:cover;object-position:50% 36%}
+.feature img.catFace{width:46%;height:100%;border-radius:0;box-shadow:none}
+.feature:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#f4e3c5 0% 53%,transparent 67%)}
+.feature span{max-width:62%;position:relative}
+.feature strong{font-size:clamp(18px,2.1vw,23px);letter-spacing:.1px}
+.feature small{font-size:13px;margin:4px 0 17px;color:#724f32;font-weight:540}
+.feature b{display:inline-flex;align-items:center;font-size:13px;gap:4px;align-self:flex-start;border-radius:24px;padding:7px 9px 7px 13px;background:#553d24;color:#fffbef}
+.feature b svg{width:15px}
+.feature:hover b{background:#775532}
+.trailMoon{background:#11263d;color:#fffefa}
+.trailMoon:after{background:linear-gradient(95deg,#132e4b 0%,#0f2037 45%,transparent 70%)}
+.trailMoon>img{object-fit:contain;object-position:50%;background:#03060a}
+.trailMoon small{color:#c3d8e5}
+.trailMoon b{background:#b6f0d9;color:#123443}
+.trailMoon:hover b{background:#dcfff3}
+.localPick{background:#e8efe9;color:#163e4f;padding:13px 14px;gap:12px}
+.localPick:hover{background:#dcece4}
+.localPick>i{color:#204454;border-radius:13px;display:grid;place-items:center;background:#f5d693;height:44px;width:44px;flex:none}
+.localPick>svg{margin-left:auto;color:#376d64}
+.localPick small{color:#436a60;font-size:12px;margin-bottom:4px;font-weight:540}
+.localPick strong{font-size:16px;line-height:1.25;letter-spacing:-.12px}
+.trailHelp,.guideIntro,.how p,.switchNote{font-size:13px;line-height:1.65;color:#506571}
+.trailHelp{margin:13px 0 22px}
+.exploreTitle{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.exploreTitle h3,.how h3{font-size:20px;line-height:1.4}
+.exploreTitle button{background:#e3ede6;color:#176555;border-radius:13px;padding:10px 12px;font-weight:640;font-size:13px}
+.guideIntro{margin:4px 0 13px}
+.journey{display:flex;align-items:center;gap:15px;padding:14px 0;border-top:1px solid #d8e1db}
+.journey i{display:grid;place-items:center;width:43px;height:43px;color:#2b6c65;border-radius:50%;background:#e4eee7;flex-shrink:0}
+.journey>div:first-of-type{flex:1}
+.journey>div:last-of-type{display:flex;gap:8px}
+.journey small{display:inline-flex;color:#4b7068;margin-left:11px;font-size:12px}
+.journey strong{font-size:16px}
+.journey p{color:#526572;margin-top:4px;font-size:13px}
+.how{margin-top:16px;padding:22px 24px;border-radius:16px;background:#e9efe9}
+.how p{margin-top:7px}
+.how .secondary{color:#134f4d;background:#fcfbf3;margin:14px 9px 0 0}
+.following{display:flex;gap:12px;align-items:center;background:#163c4d;color:#fffcf1;padding:13px 16px;border-radius:16px;margin-bottom:13px}
+.following span{flex:auto;display:flex;flex-direction:column}
+.following small{color:#b8f3d9}
+.following em{font-size:13px}
+.following .primary{color:#163c4d;background:#b8f3d9}
+.following button{font-size:13px;font-weight:630}
+.switchNote{margin-bottom:11px}
+@media (max-width:960px),(max-height:580px){
+ #actions #exploreBtn{font-size:13px;gap:5px;padding:0 12px}
+ .feature{min-height:130px;padding:13px 0 13px 17px}
+ .feature small{font-size:12px;margin:4px 0 11px}
+ .pickGrid{gap:10px}
+ .trailHelp{margin:10px 0 15px}
+}
+@media(max-height:520px),(max-width:760px){
+ #actions #exploreBtn{font-size:12px;gap:4px;padding:0 11px}
+ .book .tabs button{gap:4px}
+ .book .tabs button small{font-size:10px}
+ .pickGrid{gap:8px}
+ .pickGrid button{border-radius:14px}
+ .feature{min-height:101px;padding:10px 0 10px 14px}
+ .feature strong{font-size:17px}
+ .feature small{font-size:11px;margin:3px 0 9px}
+ .feature b{font-size:12px;padding:5px 6px 5px 11px}
+ .localPick{padding:10px 12px;gap:10px}
+ .localPick>i{height:38px;width:38px;border-radius:10px}
+ .localPick>i svg{height:22px;width:22px}
+ .localPick small{font-size:11px;margin-bottom:2px}
+ .localPick strong{font-size:14px}
+ .journey{gap:11px;padding:11px 0}
+ .journey small{display:block;margin:3px 0 0}
+ .journey p,.trailHelp,.guideIntro,.how p,.switchNote,.following em{font-size:12px}
+ .journey strong{font-size:15px}
+ .how{padding:14px}
+ .exploreTitle h3,.how h3{font-size:17px}
+ .following{padding:9px 12px;gap:10px;border-radius:12px}
+ .following span,.following button{font-size:12px}
+}
+@media(max-height:460px){
+ #panel.book .ptop{padding:5px 14px 2px}
+ #panel.book .ptop>div>i{display:none}
+ #panel.book .ptop button.close{width:33px;height:33px}
+ #panel.book h2{font-size:18px}
+ .book .tabs{margin:0 14px 9px}
+ .book .tabs button{padding-block:7px 9px}
+ .book .trailHelp{margin:8px 0 14px}
+ .book .row{padding-block:10px}
+ .book .row .end{flex-direction:row;align-items:center}
+ .book .intro{margin-bottom:8px}
+ .book .dayNote{margin-top:10px}
+}
+@media(max-width:560px){
+ #actions #exploreBtn{width:43px;padding:0}
+ #exploreBtn>svg,.book .tabs button small{display:none}
+ .book .tabs button{font-size:13px}
+ .pickGrid{grid-template-columns:1fr}
+ .feature{min-height:106px;padding:12px 0 12px 18px}
+ .feature img.catFace,.trailMoon>img{width:43%}
+ .feature:after{background:linear-gradient(90deg,#f4e3c5 0% 56%,transparent 69%)}
+ .trailMoon:after{background:linear-gradient(95deg,#132e4b 0%,#0f2037 48%,transparent 71%)}
+ .feature strong{font-size:18px}
+ .feature small{font-size:12px}
+ .localPick{min-height:60px}
+ .trailHelp{margin-bottom:13px}
+ .journey>i{display:none}
+ .journey>div:last-of-type{flex-direction:column;gap:5px}
+ .journey button{min-width:60px}
+ .journey small{font-size:11px}
+ .book .catFace:not(.feature img){width:43px;height:43px}
+ .following{gap:8px;padding:10px}
+ .how .secondary{padding:9px 8px;font-size:12px;margin:11px 5px 0 0;gap:5px}
+ .how .secondary svg{width:14px}
+}
+@media(max-width:399px){
+ #actions #exploreBtn{width:37px;padding:0}
+ .book .ptop>small{font-size:10px}
+ .book .catsRow{gap:8px}
+ .book .catsRow h3{font-size:14px}
+ .book .row.highlight{padding-inline:6px}
+ .book .catsRow small{font-size:10px}
+ .book .catsRow p{font-size:11px}
+ .book .catsRow .pill{font-size:10px;padding:3px 6px;margin:5px 0 0 0}
+ .how .secondary{margin-right:4px;font-size:11px}
+ .following .primary{padding-inline:8px}
+}
+@media(max-width:350px){
+ .book .tabs{gap:1px;margin-inline:9px}
+ .book .tabs button{font-size:12px}
+ .book .catsRow img{align-self:flex-start}
+ .book .ptop{gap:6px}
+ .book .ptop>small{padding-left:7px}
+}
+
+#hud:not(.scope) #doBtn.nearby{background:#163b4cef;color:#ccffe5;border-color:#b7eed18a}
+@media(min-width:591px),(max-height:460px){
+ #hud.kitty:not(.scope) #status{left:var(--headerMid,50%);max-width:min(540px,var(--headerRoom,46vw))}
+}
+@media(max-height:460px) and (min-width:500px){
+ body.touch #hud.starting:not(.thin) #firstHint{display:flex;bottom:auto;top:5px;left:var(--headerMid,50%);gap:10px;padding:7px 11px;white-space:nowrap;font-size:11px;max-width:var(--headerRoom);color:#fff}
+ body.touch #hud.starting #firstHint .extras,body.touch #hud.starting.tight #firstHint .sprintHint{display:none}
+}
+@media(max-width:395px) and (min-height:461px){
+ body.touch #firstHint{gap:5px;font-size:10.5px;max-width:96%}
+ body.touch #firstHint .sprintHint{display:none}
+}
+body.touch #hud.starting:not(.noLatch) #stick[data-run=rest]::before{position:absolute;content:"⌃";font:700 24px/1 system-ui;top:1px;color:#fff;text-shadow:0 1px 3px #133e4e}
+#starter{position:absolute;z-index:1;font-weight:600;background:#163547e8;color:white;letter-spacing:0;font-size:11px;white-space:nowrap;box-shadow:var(--soft);padding:8px 10px;border-radius:10px}
+#starter:before{position:absolute;content:"";top:-4px;left:18px;border-right:5px solid transparent;border-left:5px solid transparent;border-bottom:5px solid #163547e8}
+body.touch #actions .hasTip:after,#hud:has(#encounter:not([hidden]),#status:not([hidden]),#notice:not([hidden])) #starter{display:none}
+@media(max-width:480px){
+ body.touch #hud.starting #firstHint .extras{display:none}
+ body.touch #hud.starting #firstHint .sprintHint{display:inline-flex}
+}
+@media(max-height:460px) and (max-width:620px){#starter{font-size:10px}}
+@media(max-height:460px) and (min-width:490px) and (max-width:560px){
+ .pickGrid{grid-template-columns:1fr 1fr}
+ .feature{padding-left:11px;min-height:95px}
+ .feature img.catFace,.trailMoon>img{width:42%}
+ .feature small{font-size:10px}
+ .feature strong{font-size:15px}
+ .localPick{gap:6px;padding:8px}
+ .localPick small{font-size:10px}
+ .localPick strong{font-size:13px}
+}
+@media (pointer:coarse){
+ #actions button:before{content:"";position:absolute;inset:-4px -2px;border-radius:30px}
+ .menuGrid button kbd{display:none}
+}
+
 </style>
 <meta name="description" content="在昆山杜克大学骑滑板车、逛湖心亭，或变成猫去看校园。独立创作的 3D 探索游戏。">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <meta property="og:type" content="website">
 <meta property="og:title" content="漫游昆杜 · DKU Life">
-<meta property="og:description" content="从二期宿舍出发，跟一只校园猫逛昆杜。">
+<meta property="og:description" content="从校园的不同角落出发，跟一只猫逛昆杜。">
 <meta property="og:image" content="https://hz1913323442-source.github.io/wander-kunshan/campus.jpg">
 <meta property="og:image:width" content="1600">
 <meta property="og:image:height" content="900">
@@ -829,17 +1041,18 @@ body.touch #dialog>#panel.invite{max-height:min(86dvh,100%)}
    <path d="M8 22Q36 36 36 65Q36 36 64 22Q92 36 92 65Q92 36 120 22Q148 36 148 65Q148 36 176 22Q204 36 204 65Q204 36 232 22M8 66h224m-180 8h136" />
   </svg>
   <b>漫游昆杜</b><span>DKU LIFE</span>
-  <div id="loading"><i></i></div><small id="loadMsg">走出宿舍，去湖边看看</small>
+  <div id="loading"><i></i></div><small id="loadMsg">今天从哪里出发？</small>
  </div>
 </div>
 <div id="hud" hidden>
  <header>
   <button id="placeBtn" data-action="time" title="切换时段 (T)" aria-label="切换时段">
    <i id="logo"></i>
-   <span class="locale"><b id="where">二期宿舍</b><small id="when"></small></span>
+   <span class="locale"><b id="where">昆山杜克大学</b><small id="when"></small></span>
   </button>
   <nav id="actions"></nav>
  </header>
+ <button id="starter" data-action="book:discover" hidden>变猫 · 观月 · 小任务</button>
  <button id="mission" data-action="tasks" hidden></button>
  <button id="mark" data-action="map" hidden><i></i><span></span></button>
  <button id="encounter" hidden data-action="book:moments"></button>
@@ -856,7 +1069,9 @@ body.touch #dialog>#panel.invite{max-height:min(86dvh,100%)}
   <button id="doBtn" data-action="act"><kbd>E</kbd><span></span></button>
   <button id="jumpBtn" data-action="jump"></button>
  </aside>
- <div id="stick"><div></div></div>
+ <div id="stick"><div></div><span id="runCue" aria-hidden="true"></span>
+  <button type="button" id="runStop" data-action="stopRun" aria-label="停止自动前进" hidden></button>
+ </div>
  <div id="status" role="status" hidden></div>
  <div id="notice" hidden aria-live="polite"></div>
 </div>
@@ -1091,7 +1306,7 @@ Rapier 3D 0.17.3 © Dimforge authors — Apache License 2.0
    See the License for the specific language governing permissions and
    limitations under the License.
 </pre>
-<template id="offlineEntry"><div hidden class="offlineKit"><button type="button" id="keepCampus" data-files="12" data-build="34358457fbb227">保存离线版</button><small role="status"></small></div></template>
+<template id="offlineEntry"><div hidden class="offlineKit"><button type="button" id="keepCampus" data-files="12" data-build="30459a2fe18c08">保存离线版</button><small role="status"></small></div></template>
 <script>
 ;(()=>{
  const pick=id=>document.getElementById(id)
@@ -1169,7 +1384,7 @@ Rapier 3D 0.17.3 © Dimforge authors — Apache License 2.0
 })()
 </script>
 
-<script defer src="./campus-ce7b9936819b.js" onerror="retryDKU(true)"></script>
+<script defer src="./campus-653fe879aabb.js" onerror="retryDKU(true)"></script>
 
 </body>
 </html>
