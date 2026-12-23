@@ -15,7 +15,7 @@ html,body{margin:0;padding:0;overflow:hidden;height:100%;width:100%;overscroll-b
 body{position:fixed;inset:0;width:100dvw;height:100dvh}
 #canvas{width:100%;height:100%;display:block;touch-action:none;outline:none;cursor:grab}
 #canvas:active{cursor:grabbing}
-button{font:inherit;cursor:pointer;padding:0;outline:none;background:none;color:inherit;border:0;line-height:1.2;display:inline-flex;justify-content:center;align-items:center;gap:7px;white-space:nowrap;transition:background-color .14s,transform .15s,color .15s,opacity .15s,box-shadow .15s;touch-action:manipulation}
+button{font:inherit;cursor:pointer;padding:0;outline:none;background:none;color:inherit;border:0;line-height:1.2;display:inline-flex;justify-content:center;align-items:center;gap:7px;white-space:nowrap;transition:transform .15s,opacity .15s,box-shadow .15s;touch-action:manipulation}
 button:active{transform:scale(.95)}
 button:focus-visible,a:focus-visible{outline:3px solid #20ada1;outline-offset:3px}
 button:disabled{opacity:.44;cursor:default}
@@ -1061,7 +1061,9 @@ body.touch #hud.atBed #doBtn{min-width:86px;min-height:44px}
 #respond>span{font-size:16px;color:#f9dc8e}
 #respond[data-state="call"]{background:#abf3d9;color:#0c3443}
 #respond[data-state="call"] :is(small,span){color:#184c53}
-#respond[data-state="hit"]{background:#154798f2}
+#respond[data-state="hit"]{background:#154798}
+#respond[data-state="hit"]>span{font-weight:800;color:#ffe3a1;letter-spacing:.035em}
+#respond:active{transform:translateX(-50%) scale(.97)}
 #respond i{position:absolute;bottom:0;left:0;background:#178275;width:100%;height:5px;transform-origin:left;transform:scaleX(var(--phase))}
 #respond:not([data-state="call"]) i{display:none}
 @media(max-height:520px){
@@ -1424,7 +1426,7 @@ Rapier 3D 0.17.3 © Dimforge authors — Apache License 2.0
    See the License for the specific language governing permissions and
    limitations under the License.
 </pre>
-<template id="offlineEntry"><div hidden class="offlineKit"><button type="button" id="keepCampus" data-files="12" data-build="adbf44189c4c11">保存离线版</button><small role="status"></small></div></template>
+<template id="offlineEntry"><div hidden class="offlineKit"><button type="button" id="keepCampus" data-files="12" data-build="5fa2e4eb703b57">保存离线版</button><small role="status"></small></div></template>
 <script>
 ;(()=>{
  // Only update an existing opt-in registration, never register on a link.
@@ -1512,7 +1514,7 @@ Rapier 3D 0.17.3 © Dimforge authors — Apache License 2.0
 })()
 </script>
 
-<script defer src="./campus-7b899225c1e5.js" onerror="retryDKU(true)"></script>
+<script defer src="./campus-43d5cb2f2c34.js" onerror="retryDKU(true)"></script>
 
 </body>
 </html>
