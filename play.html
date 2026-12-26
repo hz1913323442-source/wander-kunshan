@@ -176,7 +176,6 @@ kbd{display:inline-grid;place-items:center;font:600 12px/1.1 -apple-system,Blink
 #panel summary{font-weight:630;cursor:pointer}
 #panel pre{font:11px/1.48 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text}
 #panel .tiny{font-size:12px;color:#4d696f;line-height:1.7}
-#photoHud .touchFly{display:none}
 body.touch #stick{display:grid;place-items:center;position:absolute;bottom:5px;left:7px;width:128px;height:128px;border-radius:50%;background:#10273748;border:1px solid #fffe;box-shadow:inset 0 0 28px #1a384050;touch-action:none}
 body.touch #stick div{width:52px;height:52px;border-radius:50%;background:#ffffffb8;backdrop-filter:blur(6px);border:2px solid #ffffffbb;box-shadow:var(--soft);pointer-events:none}
 body.touch #radar{bottom:auto;top:70px;left:4px}
@@ -186,7 +185,6 @@ body.touch #dock kbd,body.touch #hud kbd{display:none}
 body.touch #doBtn{padding:13px 15px}
 body.touch #jumpBtn{display:flex;width:62px;height:62px;border-radius:50%;padding:0;flex-direction:column;gap:2px;font-size:12px}
 body.touch #mission{top:71px;left:auto;right:2px}
-body.touch #photoHud .touchFly{display:flex;gap:12px}
 @media(max-width:960px),(max-height:580px){
  :root{--edge:16px;--gap:16px}
  #actions button{width:41px;height:41px}
@@ -318,10 +316,26 @@ body.touch #photoHud .touchFly{display:flex;gap:12px}
 }
 
 /* Keep controls usable while riding, framing a shot, or reading a map on a phone. */
-#carryBtn,#photoHud .touchFly button{background:var(--glass);color:white;border:1px solid #eff9ff4f;box-shadow:var(--soft);padding:10px 13px;font-size:12px;font-weight:610;border-radius:22px}
+#carryBtn{background:var(--glass);color:white;border:1px solid #eff9ff4f;box-shadow:var(--soft);padding:10px 13px;font-size:12px;font-weight:610;border-radius:22px}
 #jumpBtn{touch-action:none}
-body.touch #photoHud .touchFly{position:absolute;right:6px;bottom:79px;flex-direction:column;gap:9px}
-body.touch #photoHud #stick{bottom:76px}
+/* A spring-centred flight control. Keep the horizontal view clear between
+   the left pad and the small altitude strip at the right edge. */
+body.touch #photoHud #stick{bottom:clamp(57px,16vh,88px)}
+#flyLift{--thumb:clamp(34px,9.6vh,42px);position:absolute;pointer-events:auto;touch-action:none;display:grid;place-items:center;right:6px;bottom:clamp(57px,16vh,88px);width:clamp(48px,6.7vw,58px);height:clamp(119px,40vh,170px);border-radius:32px;border:1px solid #ffffffa3;background:#0d283b7d;box-shadow:var(--soft),inset 0 0 18px #14283850;cursor:ns-resize;outline-offset:3px}
+#flyLift:focus-visible{outline:2px solid var(--aqua)}
+#flyLift .flyTrack{position:absolute;top:28px;bottom:28px;width:2px;background:linear-gradient(#fff7,#ffff,#fff7);border-radius:1px}
+#flyLift::before,#flyLift::after{content:'';position:absolute;width:9px;height:9px;border:solid #fff;border-width:2px 2px 0 0;border-radius:1px;transform:rotate(-45deg);top:13px}
+#flyLift::after{top:auto;bottom:13px;transform:rotate(135deg)}
+#flyLift .flyGrip{display:grid;place-items:center;background:#f9faf1e8;box-shadow:0 1px 8px #10202c52;border-radius:50%;width:var(--thumb);height:var(--thumb);z-index:1;transition:transform 110ms ease-out;pointer-events:none}
+#flyLift .flyGrip:before{content:'';height:3px;width:14px;border:solid #1b3746;border-width:2px 0;border-radius:1px}
+#flyLift .flyRead{display:none;position:absolute;right:calc(100% + 9px);padding:5px 9px;border-radius:14px;white-space:nowrap;font:600 12px/1.3 system-ui;font-variant-numeric:tabular-nums;background:var(--glass)}
+#flyLift.flying{background:#11384ba6;border-color:var(--aqua)}
+#flyLift.flying .flyGrip{background:var(--aqua);transition:none}
+#flyLift.flying .flyRead:not(:empty){display:block}
+@media(max-height:320px){#flyLift{height:104px;right:0}body.touch #photoHud #stick{width:84px;height:84px}}
+@media(max-height:280px){#flyLift,body.touch #photoHud #stick{bottom:49px}}
+@media(max-height:360px) and (min-width:591px){body.touch #photoHud #stick{width:90px;height:90px}}
+@media(max-width:374px){body.touch #photoHud p{font-size:10px}}
 body.touch #firstHint{bottom:84px}
 body.touch #status{bottom:83px;top:auto;max-width:min(435px,48vw)}
 #mission b,#mission small{white-space:normal;overflow-wrap:anywhere}
@@ -683,6 +697,8 @@ body.touch #encounter{left:auto;right:2px;max-width:calc(100% - 87px)}
 #photoHud.isTour .tourTools button{background:transparent;min-height:38px;padding:7px 11px;display:flex;gap:5px;align-items:center}
 #photoHud.isTour .tourTools button:hover{background:#ffffff26}
 #photoHud.isTour .skyTools [data-action=land]{border-radius:23px;background:var(--light);color:#173245;font-weight:700;white-space:nowrap}
+.skyCatName{position:fixed;left:72%;top:36%;transform:translate(-50%,-50%);pointer-events:none;color:#fffaf1;font:650 clamp(17px,2.52vw,46px)/1.15 "Helvetica Neue",sans-serif;letter-spacing:.043em;text-shadow:0 .052em .175em #061b30ac,0 0 .057em #13283bc2}
+@media(max-aspect-ratio:6/5){.skyCatName{left:50%;top:17%}}
 .skyTools .tourPlace,.skyTools button{white-space:nowrap}
 @media(max-width:360px){
  #photoHud.isTour .skyTools button{padding:5px 7px;gap:3px;font-size:12px}
@@ -1112,6 +1128,64 @@ body.touch #hud.atBed #doBtn{min-width:86px;min-height:44px}
 @media(max-width:590px){#photoHud .lensBar:has(div){left:0;right:0;transform:none;align-items:flex-start}#photoHud .lensBar>div{display:grid;grid-template-columns:repeat(3,1fr);border-radius:17px;flex:1 1 auto}#photoHud .lensBar>div button{font-size:11px;padding:7px 4px}#photoHud .lensBar>button{padding:9px 6px;gap:3px}}
 @media(max-height:390px) and (min-width:591px){#photoHud .lensBar>div button{padding:5px 8px}}
 #panel [data-action=stay] span{display:grid;text-align:left;gap:3px}#panel [data-action=stay] small{font-size:11px;line-height:1.3;color:#4c706e}
+
+/* Climbing wall. The two target positions are projected from the mesh. */
+#climbHud{position:absolute;inset:0;z-index:4;color:white;touch-action:none;--roof:max(12px,env(safe-area-inset-top));--floor:max(14px,env(safe-area-inset-bottom));--panel:rgba(9,32,49,.92);--line:1px solid #fff3;--edgeX:max(14px,env(safe-area-inset-right))}
+#climbHud :is(.wallScore,.wallTip,.wallSelect,.wallLeave){position:absolute;padding:10px 16px;background:var(--panel);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:var(--line);box-shadow:0 5px 28px #10243928;white-space:nowrap;border-radius:26px}
+#climbHud button{color:inherit;font:600 14px/1.2 system-ui;border-radius:24px;min-height:42px}
+#climbHud .wallLeave{right:var(--edgeX);top:var(--roof);z-index:2;gap:4px;padding:8px 13px}
+#climbHud .wallPrimary,#climbHud button.wallPrimary:hover{color:var(--ink);background:var(--aqua);padding:8px 19px}
+#climbHud kbd{color:var(--ink);background:#1532480f;border:1px solid #15324855;padding:2px 6px;border-radius:5px}
+#climbHud .wallSelect{left:50%;bottom:clamp(var(--floor),6vh,62px);transform:translateX(-50%);padding:18px 22px;width:min(487px,calc(100% - 24px));border-radius:24px}
+.wallSelect h2,.wallScore,.wallTip{display:flex;align-items:center;gap:10px;font:650 17px/1.3 system-ui}
+.wallSelect h2 svg{color:var(--route)}
+.wallSelect small{display:block;color:#d0dadf;font-size:13px;margin-top:4px}
+.rockOptions,.wallStart{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.rockOptions{margin:16px 0 14px}
+#climbHud .rockOptions button{flex:1;gap:5px;border:1px solid #fff2;background:#ffffff09}
+#climbHud .rockOptions [aria-pressed=true]{border-color:var(--route);background:#ffffff20}
+.rockOptions i{font:normal 15px/1 system-ui}
+#climbHud .rockOptions button:hover,#climbHud .wallLeave:hover,.wallDone button:not(.wallPrimary):hover{background:#203e54}
+.wallDone{text-align:center}
+.wallDone h2,.wallDone div{display:flex;justify-content:center;align-items:center;gap:14px}
+.wallDone p{margin-top:8px}
+.wallDone small{color:var(--route)}
+.wallDone div{margin-top:14px}
+.wallDone button{padding:7px 13px}
+#climbHud .wallScore,#climbHud .wallTip{left:50%;transform:translateX(-50%);font-size:14px;letter-spacing:.35px;overflow:hidden;pointer-events:none}
+#climbHud .wallScore{top:var(--roof);font-variant-numeric:tabular-nums}
+.wallScore span{font-weight:500}
+.wallScore i,.wallTip i{position:absolute;left:0;bottom:0;width:100%;height:3px;transform-origin:0 center;background:var(--route)}
+#climbHud .wallTip{bottom:var(--floor);padding:10px 18px;font-weight:540}
+.rockHue{color:var(--route)}
+@media(min-aspect-ratio:1/1){
+ #climbHud .wallTip{left:max(13px,env(safe-area-inset-left));transform:none}
+ #climbHud .wallScore{left:max(13px,env(safe-area-inset-left));transform:none}
+}
+.wallTip strong{color:#ffe6a6}
+#climbHud .rockTarget{position:absolute;transform:translate(-50%,-50%);width:clamp(48px,7.6vh,76px);height:clamp(48px,7.6vh,76px);border-radius:50%;background:transparent;touch-action:manipulation}
+#climbHud .rockTarget::before{content:'';position:absolute;width:76%;height:76%;border-radius:50%;border:2px solid var(--hue);box-shadow:0 0 0 1.25px #142c42b3,0 0 12px #11263877,inset 0 0 0 1.25px #13273f8a}
+#climbHud .rockTarget:hover::before,#climbHud .rockTarget:focus-visible::before{border-color:#fff}
+.rockTarget b,.rockTarget span{position:absolute;display:grid;place-items:center;line-height:1;background:#0e283eea;box-shadow:0 2px 4px #142c4255;min-width:23px;height:23px;border-radius:10px;color:white;pointer-events:none}
+.rockTarget b{bottom:-13px;font:650 13px/1 system-ui}
+.rockTarget b:empty{display:none}
+.rockTarget span{color:var(--hue);border-radius:50%;font-size:13px;top:-10px}
+@media(max-width:485px){
+ #climbHud .wallSelect{padding:15px 12px}
+ #climbHud .rockOptions button{font-size:12px;gap:3px}
+ .rockOptions i{font-size:12px}
+ .wallStart b{font-size:13px}
+ #climbHud .wallScore{left:max(12px,env(safe-area-inset-left));transform:none}
+}
+@media(max-width:349px){#climbHud .rockOptions button{font-size:11px;gap:2px}.rockOptions i{font-size:10px}}
+@media(max-height:410px){
+ #climbHud{--roof:max(7px,env(safe-area-inset-top));--floor:max(8px,env(safe-area-inset-bottom))}
+ #climbHud :is(.wallScore,.wallTip,.wallLeave){font-size:12px;padding:7px 13px;min-height:33px}
+ #climbHud .wallSelect{bottom:var(--floor);padding:12px 17px}
+ #climbHud .rockOptions{margin:8px 0}
+ #climbHud .rockTarget b{bottom:-7px}.rockTarget span{top:-6px}
+ .rockTarget span,.rockTarget b{height:18px;min-width:18px;font-size:11px}
+}
 </style>
 <meta name="description" content="在昆山杜克大学骑滑板车、逛湖心亭，或变成猫去看校园。独立创作的 3D 探索游戏。">
 <meta name="robots" content="noindex">
@@ -1229,9 +1303,11 @@ body.touch #hud.atBed #doBtn{min-width:86px;min-height:44px}
  <div id="notice" hidden aria-live="polite"></div>
 </div>
 <div id="photoHud" hidden></div>
+<div id="climbHud" aria-label="攀岩墙" hidden></div>
 <div id="dialog" hidden><section id="panel" role="dialog" aria-modal="true" aria-label="游戏面板"></section></div>
 <div id="blink"></div>
-<pre id="legal" hidden>Moon surface: NASA/GSFC/Arizona State University, LROC. Elevation: NASA/GSFC/MIT, LOLA. Data from CGI Moon Kit by Ernie Wright. https://science.nasa.gov/svs/cgi-moon-kit/
+<pre id="legal" hidden>Grass004 by ambientCG, CC0 1.0. https://ambientcg.com/view?id=Grass004
+Moon surface: NASA/GSFC/Arizona State University, LROC. Elevation: NASA/GSFC/MIT, LOLA. Data from CGI Moon Kit by Ernie Wright. https://science.nasa.gov/svs/cgi-moon-kit/
 Three.js r180
 The MIT License
 
@@ -1459,7 +1535,7 @@ Rapier 3D 0.17.3 © Dimforge authors — Apache License 2.0
    See the License for the specific language governing permissions and
    limitations under the License.
 </pre>
-<template id="offlineEntry"><div hidden class="offlineKit"><button type="button" id="keepCampus" data-files="13" data-build="7e44f303ed8464">保存离线版</button><small role="status"></small></div></template>
+<template id="offlineEntry"><div hidden class="offlineKit"><button type="button" id="keepCampus" data-files="13" data-build="36eed28722334d">保存离线版</button><small role="status"></small></div></template>
 <script>
 ;(()=>{
  // Only update an existing opt-in registration, never register on a link.
@@ -1551,7 +1627,7 @@ Rapier 3D 0.17.3 © Dimforge authors — Apache License 2.0
 })()
 </script>
 
-<script defer src="./campus-cf6060f5327d.js" onerror="retryDKU(true)"></script>
+<script defer src="./campus-4211f408f73e.js" onerror="retryDKU(true)"></script>
 
 </body>
 </html>
