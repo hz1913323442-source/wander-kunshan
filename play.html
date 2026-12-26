@@ -682,6 +682,12 @@ body.touch #encounter{left:auto;right:2px;max-width:calc(100% - 87px)}
 .tourTools .tourPlace{font-size:13px;font-weight:580;padding:0 14px;border-right:1px solid #fff3}
 #photoHud.isTour .tourTools button{background:transparent;min-height:38px;padding:7px 11px;display:flex;gap:5px;align-items:center}
 #photoHud.isTour .tourTools button:hover{background:#ffffff26}
+#photoHud.isTour .skyTools [data-action=land]{border-radius:23px;background:var(--light);color:#173245;font-weight:700;white-space:nowrap}
+.skyTools .tourPlace,.skyTools button{white-space:nowrap}
+@media(max-width:360px){
+ #photoHud.isTour .skyTools button{padding:5px 7px;gap:3px;font-size:12px}
+ .skyTools .tourPlace{padding:0 5px}
+}
 .tourTools i{position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--light);transform-origin:0 50%;pointer-events:none}
 @media (max-width:375px){.tourTools .tourPlace{font-size:12px;padding:0 9px}#photoHud.isTour .tourTools button{padding:6px 8px}}
 
@@ -1085,6 +1091,27 @@ body.touch #hud.atBed #doBtn{min-width:86px;min-height:44px}
 #sendPlay input{margin-top:4px;user-select:text;-webkit-user-select:text}
 @media(pointer:coarse){#sendPlay :is(select,input){font-size:16px}}
 
+.seasonStrip{display:flex;align-items:center;gap:6px;margin-top:12px;padding:4px;background:#e7efe9;border-radius:16px}
+.seasonStrip button{flex:1;display:flex;align-items:center;justify-content:center;min-width:0;color:#244257;font-weight:650;gap:7px;padding:11px 0;font-size:14px;border-radius:12px}
+.seasonStrip button:is(:hover,:focus-visible){background:#fff9}
+.seasonStrip button[aria-pressed=true]{color:#fff;background:#183d50;box-shadow:0 2px 5px #00284227}
+.seasonStrip i{width:13px;height:13px;border-radius:50%;box-shadow:0 0 0 1px #0e36441c;background:#ffc65c}
+.seasonStrip .rain{background:linear-gradient(125deg,#b3cee1 40%,#5880a0)}
+.seasonStrip .autumn{background:linear-gradient(145deg,#ffc84d,#cc4920)}
+.seasonStrip .snow{background:linear-gradient(145deg,#fff 42%,#a6c6d2)}
+@media(max-width:410px){.seasonStrip{gap:2px}.seasonStrip button{font-size:13px;gap:4px}.seasonStrip i{width:10px;height:10px}}
+#photoHud .lensBar{display:flex;align-items:center;position:absolute;top:0;left:0;z-index:2;gap:7px}
+#photoHud .lensBar>button,#photoHud .lensBar>div{background:var(--glass);border:1px solid #fafaff3f;border-radius:22px;box-shadow:var(--soft);backdrop-filter:blur(8px)}
+#photoHud .lensBar>div{display:flex;justify-content:center;padding:3px;gap:2px;pointer-events:auto}
+#photoHud .lensBar>div button{padding:9px 11px;font-size:13px;min-height:34px}
+#photoHud .lensBar button[aria-pressed=true]{background:#b9f6df;color:#102d42}
+#photoHud .lensBar:has(div){left:50%;transform:translate(-50%);white-space:nowrap}
+#photoHud:has(.lensBar>div) p{visibility:hidden}
+.finderLines{position:absolute;inset:calc(-1 * max(var(--gap),env(safe-area-inset-top))) calc(-1 * max(var(--edge),env(safe-area-inset-right))) calc(-1 * max(var(--gap),env(safe-area-inset-bottom))) calc(-1 * max(var(--edge),env(safe-area-inset-left)));pointer-events:none;z-index:-1;background:linear-gradient(90deg,transparent calc(100% - 1px),#ffffff85 0) 0 0/33.3333% 100%,linear-gradient(transparent calc(100% - 1px),#ffffff85 0) 0 0/100% 33.3333%}
+@media(max-width:915px){#photoHud:not(.isTour) p{max-width:calc(100% - 86px);margin-left:76px;line-height:1.3;padding:7px 11px}#photoHud .lensBar>div button{font-size:12px;padding:8px}}
+@media(max-width:590px){#photoHud .lensBar:has(div){left:0;right:0;transform:none;align-items:flex-start}#photoHud .lensBar>div{display:grid;grid-template-columns:repeat(3,1fr);border-radius:17px;flex:1 1 auto}#photoHud .lensBar>div button{font-size:11px;padding:7px 4px}#photoHud .lensBar>button{padding:9px 6px;gap:3px}}
+@media(max-height:390px) and (min-width:591px){#photoHud .lensBar>div button{padding:5px 8px}}
+#panel [data-action=stay] span{display:grid;text-align:left;gap:3px}#panel [data-action=stay] small{font-size:11px;line-height:1.3;color:#4c706e}
 </style>
 <meta name="description" content="在昆山杜克大学骑滑板车、逛湖心亭，或变成猫去看校园。独立创作的 3D 探索游戏。">
 <meta name="robots" content="noindex">
@@ -1107,7 +1134,7 @@ body.touch #hud.atBed #doBtn{min-width:86px;min-height:44px}
 .offlineKit small{font-size:12px}
 .offlineKit button{min-height:39px;border-radius:20px;background:#d6f1e3;color:#124638;font-size:13px;font-weight:650;padding:8px 15px}
 .offlineKit button:disabled{opacity:1}
-#splash {z-index:4000;isolation:isolate;overflow:hidden;background:#152f46 url(./campus.jpg) 48% 50%/cover no-repeat;text-shadow:0 1px 5px #17243442}
+#splash {z-index:4000;isolation:isolate;overflow:hidden;--scene:url(./campus.jpg);background:#152f46 var(--scene) 48% 50%/cover no-repeat;text-shadow:0 1px 5px #17243442}
 #splash:before {position:absolute;content:"";z-index:-1;inset:0;background:linear-gradient(94deg,#09203311 33%,#0c27315c 51%,#0b222fbb 68%,#091d2ae8)}
 .arrival {position:absolute;right:3.9%;width:36%;max-width:none;align-items:flex-start;text-align:left;padding:0}
 .arrival svg {height:clamp(24px,5vh,54px);width:auto;max-width:100%}
@@ -1124,9 +1151,12 @@ body.touch #hud.atBed #doBtn{min-width:86px;min-height:44px}
 #reloadWalk {margin-top:13px}
 #originLine {position:absolute;bottom:max(env(safe-area-inset-bottom),3.3vh,13px);right:3.9%;width:36%;color:#fffdf1ca;font-size:clamp(11px,.93vw,15px);line-height:1.45;letter-spacing:.04em}
 #originLine a {font-size:.94em;color:inherit;border-bottom:1px solid #eee4;text-decoration:none}
-@media(max-aspect-ratio:11/10) {
- #splash{background-position:44% 50%}
- #splash:before{background:linear-gradient(0deg,#081e2ff5 0%,#0b2331df 25%,#0a203073 45%,transparent 64%)}
+@media(min-aspect-ratio:19/10){
+ #splash{background-color:#0b222f;background-position:left center;background-image:linear-gradient(90deg,transparent 45%,#0b222f 99%),var(--scene);background-size:186vh 104%,auto 104%}
+}
+@media(max-aspect-ratio:19/20) {
+ #splash{--picture:min(74%,calc(100% - 215px));background-color:#0b2331;background-image:linear-gradient(180deg,transparent 48%,#0b2331a3 80%,#0b2331 99%),var(--scene);background-position:50% top,calc(37.5% + 12.5vw) top;background-size:100% calc(var(--picture) + 3px),auto var(--picture)}
+ #splash:before{background:linear-gradient(0deg,#081e2f 0%,transparent 26%)}
  .arrival{inset:auto 5% max(10.2%,57px);width:90%;max-width:100%;align-items:center;text-align:center}
  .arrival b{font-size:clamp(34px,10vw,58px);margin:.09em 0 .12em}
  .arrival>svg{display:none}
@@ -1136,7 +1166,10 @@ body.touch #hud.atBed #doBtn{min-width:86px;min-height:44px}
  #splash #loadMsg{font-size:14px}
  #originLine{width:96%;text-align:center;right:2%;bottom:max(13px,env(safe-area-inset-bottom),2.4vh);font-size:11px}
 }
-@media(max-height:540px) and (min-aspect-ratio:11/10) {
+@media (min-aspect-ratio:3/4) and (max-aspect-ratio:19/20) {
+ #splash{--picture:clamp(70%,calc(100% - 218px),73%);background-position:50% top,calc(37.5% + 8vh) top}
+}
+@media(max-height:540px) and (min-aspect-ratio:19/20) {
  .arrival{right:max(3.8%,env(safe-area-inset-right));bottom:16%;width:37%;top:auto}
  .arrival>svg{height:19px}
  .arrival b{font-size:min(5.78vw,11vh)}
@@ -1426,12 +1459,12 @@ Rapier 3D 0.17.3 © Dimforge authors — Apache License 2.0
    See the License for the specific language governing permissions and
    limitations under the License.
 </pre>
-<template id="offlineEntry"><div hidden class="offlineKit"><button type="button" id="keepCampus" data-files="12" data-build="db9a69f149cc53">保存离线版</button><small role="status"></small></div></template>
+<template id="offlineEntry"><div hidden class="offlineKit"><button type="button" id="keepCampus" data-files="13" data-build="7e44f303ed8464">保存离线版</button><small role="status"></small></div></template>
 <script>
 ;(()=>{
  // Only update an existing opt-in registration, never register on a link.
  // Playback does not wait for an update or interrupt a game in progress.
- if(/\/play(?:\.html)?$/.test(location.pathname)&&window===window.top&&navigator.onLine&&'serviceWorker' in navigator){
+ if(location.protocol!=='file:'&&/\/play(?:\.html)?$/.test(location.pathname)&&window===window.top&&navigator.onLine&&'serviceWorker' in navigator){
   const base=new URL('./',location.href)
   Promise.resolve().then(()=>navigator.serviceWorker.getRegistration(base)).then(r=>{
    if(r&&r.scope===base.href&&r.active?.scriptURL===new URL('campus-sw.js',base).href&&!r.installing&&!r.waiting){
@@ -1452,7 +1485,8 @@ Rapier 3D 0.17.3 © Dimforge authors — Apache License 2.0
  const retry=document.createElement('button')
  retry.id='reloadWalk';retry.textContent='重新打开'
  retry.onclick=()=>location.reload()
- const demo=new URLSearchParams(location.search).get('tour')==='1'
+ const program=new URLSearchParams(location.search).get('tour')
+ const demo=program==='1'||program==='2'
  const slow=setTimeout(()=>{
    if(window.playReady||!splash.isConnected||bar.hidden)return
    note.textContent='还在加载，首次打开可能稍慢。'
@@ -1460,6 +1494,7 @@ Rapier 3D 0.17.3 © Dimforge authors — Apache License 2.0
  const controls=document.createElement('div')
  controls.id='screening'
  controls.innerHTML='<button id="watchWalk" type="button"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M4 3.8Q4 1.8 6 2.8L17 9Q18.7 10 17 11L6 17.2Q4 18.2 4 16.2Z"/></svg>看 88 秒漫游</button><button id="enterWalk" type="button">自由探索</button>'
+ if(program==='2')controls.innerHTML=controls.innerHTML.replace('看 88 秒漫游','看 55 秒漫游')
  let waiting=false
  function key(e){
    if(!waiting||e.ctrlKey||e.altKey||e.metaKey)return
@@ -1484,8 +1519,10 @@ Rapier 3D 0.17.3 © Dimforge authors — Apache License 2.0
    inside.removeAttribute('role')
    pick('hud').inert=true;canvas.inert=true
    inside.appendChild(controls)
-   const preload=document.createElement('link')
-   preload.rel='prefetch';preload.href='./water.mp3';document.head.appendChild(preload)
+   if(location.protocol!=='file:'){
+    const preload=document.createElement('link');preload.rel='prefetch'
+    preload.href=program==='2'?'./flight.mp3':'./water.mp3';document.head.appendChild(preload)
+   }
    return new Promise((resolve,reject)=>{
      const begin=(movie)=>{
        if(!waiting)return
@@ -1514,7 +1551,7 @@ Rapier 3D 0.17.3 © Dimforge authors — Apache License 2.0
 })()
 </script>
 
-<script defer src="./campus-277eb666cdb7.js" onerror="retryDKU(true)"></script>
+<script defer src="./campus-cf6060f5327d.js" onerror="retryDKU(true)"></script>
 
 </body>
 </html>
