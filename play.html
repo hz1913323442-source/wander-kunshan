@@ -1186,6 +1186,26 @@ body.touch #hud.atBed #doBtn{min-width:86px;min-height:44px}
  #climbHud .rockTarget b{bottom:-7px}.rockTarget span{top:-6px}
  .rockTarget span,.rockTarget b{height:18px;min-width:18px;font-size:11px}
 }
+#campusRadio .song{width:100%;padding:10px 14px;margin-bottom:6px;display:flex;align-items:center;gap:14px;text-align:left;border-radius:14px;background:#edf2f5;color:#203b51;font-size:16px;font-weight:700;border:1px solid transparent}
+#campusRadio .song[aria-pressed=true]{background:#163957;color:white}
+#campusRadio .song i{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle,#fff 5%,var(--disc) 7% 29%,#203448 31% 48%,#455764 50%,#203448 52% 61%,#596877 63%,#203448 65%);box-shadow:0 0 0 1px #fff5}
+#campusRadio small{display:block;font-size:11px;opacity:.76;margin-top:3px}#campusRadio b{margin-left:auto;color:inherit;font-size:12px}
+#campusRadio label{display:flex;align-items:center;gap:10px;padding:10px 2px 18px;font-size:13px}#campusRadio input{flex:1;min-width:70px;accent-color:#257664;touch-action:pan-x}
+#panel.closet{height:min(588px,92dvh)}
+#fitting{min-height:0;display:grid;grid-template-columns:34% 1fr;gap:18px;padding:0 22px;flex:1}
+#fitting .mirror{min-height:0;position:relative;background:radial-gradient(ellipse 28% 3% at 50% 83%,#95b0a7aa,transparent),linear-gradient(165deg,#d2e8df,#eff1de);border-radius:18px;display:flex;justify-content:center;align-items:center;overflow:hidden}
+#fitting canvas{position:absolute;width:100%;height:calc(100% - 39px);top:0;object-fit:contain}
+#fitting .mirror div{position:absolute;bottom:6px;display:flex;gap:8px}
+#fitting button,.commitLook button{background:#e7eeea;color:#244551;padding:9px 11px;min-height:36px;border-radius:11px;font-size:13px;font-weight:600}
+#fitting .mirror button{background:#ffffffda;font-size:21px;padding:4px 16px}
+#fitting .looks{margin-bottom:12px}.looks b{font-size:12px;display:block;color:#59766a;margin:0 0 6px}
+#fitting .looks div{display:flex;flex-wrap:wrap;gap:6px}
+#fitting button[aria-pressed=true],.commitLook #saveLook{color:white;background:#163955}
+.looks i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;border:1px solid #fff9}
+.commitLook{display:flex;justify-content:space-between;align-items:center;padding:10px 22px 15px;gap:8px}
+.commitLook #saveLook{padding:10px 24px}
+@media(max-width:530px){#fitting{grid-template-columns:35% 1fr;padding:0 12px;gap:10px}#fitting .mirror button{padding:4px 10px}#fitting button{font-size:12px;padding:7px 9px}}
+@media(max-height:500px){#panel.closet .ptop{padding:6px 16px}#fitting{grid-template-columns:29% 1fr}#fitting .looks{display:flex;gap:6px;align-items:center;margin-bottom:6px}.looks b{flex:0 0 32px}#fitting button{min-height:33px;padding:5px 9px}.commitLook{padding:6px 18px}}
 </style>
 <meta name="description" content="在昆山杜克大学骑滑板车、逛湖心亭，或变成猫去看校园。独立创作的 3D 探索游戏。">
 <meta name="robots" content="noindex">
@@ -1535,7 +1555,7 @@ Rapier 3D 0.17.3 © Dimforge authors — Apache License 2.0
    See the License for the specific language governing permissions and
    limitations under the License.
 </pre>
-<template id="offlineEntry"><div hidden class="offlineKit"><button type="button" id="keepCampus" data-files="13" data-build="36eed28722334d">保存离线版</button><small role="status"></small></div></template>
+<template id="offlineEntry"><div hidden class="offlineKit"><button type="button" id="keepCampus" data-files="16" data-build="188577b01fe292">保存离线版</button><small role="status"></small></div></template>
 <script>
 ;(()=>{
  // Only update an existing opt-in registration, never register on a link.
@@ -1627,7 +1647,7 @@ Rapier 3D 0.17.3 © Dimforge authors — Apache License 2.0
 })()
 </script>
 
-<script defer src="./campus-4211f408f73e.js" onerror="retryDKU(true)"></script>
+<script defer src="./campus-211e6c0824ca.js" onerror="retryDKU(true)"></script>
 
 </body>
 </html>
